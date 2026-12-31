@@ -1,9 +1,9 @@
 # @red-cup-engineering/run-hive-curation-cycle-service
 
-Runs one bounded Hive curation cycle for every policy account: two-node observation supplies the
-candidate posts and price, the selector plans votes, and each signer submission must be read back
-from two nodes before it is reported as executed. Reward income is not inferred here; the Hive
-ledger derives it later from chain history at `claim_reward_balance`.
+Runs one bounded Hive curation cycle for every policy account:
+two-node observation supplies the candidate posts and price, the selector plans votes, and each signer submission must be read back from two nodes before it is reported as executed.
+Reward income is not inferred here;
+the Hive ledger derives it later from chain history at `claim_reward_balance`.
 
 ## Operation
 

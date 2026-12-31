@@ -1,22 +1,19 @@
 # @red-cup-engineering/cast-set-of-votes-service
 
 <!-- 561-group-standards:badges:start -->
-[![Red Cup Engineering](https://img.shields.io/badge/561%20Group-Red%20Cup%20Engineering-c0392b)](https://github.com/red-cup-engineering)
-[![License: MIT](https://img.shields.io/badge/license-MIT-c0392b)](LICENSE)
-[![Indigenous data: CARE](https://img.shields.io/badge/Indigenous%20data-CARE-4b6f44)](https://github.com/red-cup-engineering/.github/blob/main/GOVERNANCE.md)
-[![Tips welcome](https://img.shields.io/badge/tips-welcome-d4a017)](https://github.com/561-group/.github/blob/main/TIPS.md)
+[![Red Cup Engineering](https://img.shields.io/badge/561%20Group-Red%20Cup%20Engineering-c0392b)](https://github.com/red-cup-engineering) [![License: MIT](https://img.shields.io/badge/license-MIT-c0392b)](LICENSE) [![Indigenous data: CARE](https://img.shields.io/badge/Indigenous%20data-CARE-4b6f44)](https://github.com/red-cup-engineering/.github/blob/main/GOVERNANCE.md) [![Tips welcome](https://img.shields.io/badge/tips-welcome-d4a017)](https://github.com/561-group/.github/blob/main/TIPS.md)
 <!-- 561-group-standards:badges:end -->
 
-Submits a day's bounded Hive curation votes through the fleet signer, then has two public nodes
-read back each exact vote operation.  A signer transaction ID is only a submitted action:
-`cast` contains chain-confirmed votes, while `unconfirmed` contains broadcasts that need later
-chain reconciliation.  Neither is a curation-income record; income is derived later from Hive
-history when a reward balance is claimed.
+Submits a day's bounded Hive curation votes through the fleet signer, then has two public nodes read back each exact vote operation.
+A signer transaction ID is only a submitted action:
+`cast` contains chain-confirmed votes, while `unconfirmed` contains broadcasts that need later chain reconciliation.
+Neither is a curation-income record;
+income is derived later from Hive history when a reward balance is claimed.
 
 Signer refusals are retained in the same per-vote store as `vote-refused`, with the account,
-vote identity, bounded signer reason and detail. They never enter `cast` or `unconfirmed`.
-If that journal write fails, the error preserves the original signer refusal and stops the
-cast instead of losing its disposition or continuing without custody.
+vote identity, bounded signer reason and detail.
+They never enter `cast` or `unconfirmed`.
+If that journal write fails, the error preserves the original signer refusal and stops the cast instead of losing its disposition or continuing without custody.
 
 ## Operation
 

@@ -1,16 +1,13 @@
 # @red-cup-engineering/run-hive-curation-cycle-service
 
 <!-- 561-group-standards:badges:start -->
-[![Red Cup Engineering](https://img.shields.io/badge/561%20Group-Red%20Cup%20Engineering-c0392b)](https://github.com/red-cup-engineering)
-[![License: MIT](https://img.shields.io/badge/license-MIT-c0392b)](LICENSE)
-[![Indigenous data: CARE](https://img.shields.io/badge/Indigenous%20data-CARE-4b6f44)](https://github.com/red-cup-engineering/.github/blob/main/GOVERNANCE.md)
-[![Tips welcome](https://img.shields.io/badge/tips-welcome-d4a017)](https://github.com/561-group/.github/blob/main/TIPS.md)
+[![Red Cup Engineering](https://img.shields.io/badge/561%20Group-Red%20Cup%20Engineering-c0392b)](https://github.com/red-cup-engineering) [![License: MIT](https://img.shields.io/badge/license-MIT-c0392b)](LICENSE) [![Indigenous data: CARE](https://img.shields.io/badge/Indigenous%20data-CARE-4b6f44)](https://github.com/red-cup-engineering/.github/blob/main/GOVERNANCE.md) [![Tips welcome](https://img.shields.io/badge/tips-welcome-d4a017)](https://github.com/561-group/.github/blob/main/TIPS.md)
 <!-- 561-group-standards:badges:end -->
 
-Runs one bounded Hive curation cycle for every policy account outside `heldAccounts`. Two-node
-observation supplies the candidate posts and price, the selector plans votes, and each signer submission must be read back
-from two nodes before it is reported as executed. Reward income is not inferred here; the Hive
-ledger derives it later from chain history at `claim_reward_balance`.
+Runs one bounded Hive curation cycle for every policy account outside `heldAccounts`.
+Two-node observation supplies the candidate posts and price, the selector plans votes, and each signer submission must be read back from two nodes before it is reported as executed.
+Reward income is not inferred here;
+the Hive ledger derives it later from chain history at `claim_reward_balance`.
 
 ## Operation
 
@@ -36,10 +33,9 @@ Promise<object>: A HiveCurationCycleRunRecord: {type,version,runAt,yieldReadout,
 
 run-hive-curation-cycle reads one JSON value per input line and writes one JSON value per output line.
 
-An installed `hive-curation-cycle` operation can name its account policy through
-`operationSources[].configuration.accountPolicyPath`. The absolute path points to a
-`HiveCurationPolicyRecord` with `accounts` and `heldAccounts`. The host continues to
-provide `journalRoot` in the schedule input.
+An installed `hive-curation-cycle` operation can name its account policy through `operationSources[].configuration.accountPolicyPath`.
+The absolute path points to a `HiveCurationPolicyRecord` with `accounts` and `heldAccounts`.
+The host continues to provide `journalRoot` in the schedule input.
 
 ## Examples
 
